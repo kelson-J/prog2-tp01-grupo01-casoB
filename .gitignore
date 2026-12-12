@@ -1,0 +1,10 @@
+
+# Ficheiros gerados pelo Visual Studio
+.vs/
+bin/
+obj/
+
+# Ficheiros temporários
+*.user
+*.suo
+*.cache
