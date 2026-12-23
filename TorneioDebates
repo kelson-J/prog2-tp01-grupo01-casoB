@@ -1,1 +1,154 @@
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+// MEMBRO 1 - PESSOA
+//Responsável: Criar e organizar Oradores e Juízes
+//====================================================
+
+// 1. CLASSE BASE - PESSOA
+//Tudo o que um orador e um juíz tem em comum
+using System.Runtime.Intrinsics.Arm;
+
+public class Pessoa
+{
+    public int BI {get; set; }
+    public string Nome {get; set;}
+    public int Idade {get; set; }
+    public string Escola {get; set; }
+
+    public Pessoa(int bi, string nome, int idade, string escola)
+    {
+      BI = bi;
+      Nome = nome;
+      Idade = idade;
+      Escola = escola; 
+    }
+    public virtual void MostrarInfo()
+    {
+        Console.WriteLine($"BI; {BI} | Nome: {Nome} | Idade: {Idade} | Escola: {Escola}");
+    }
+}
+
+// 2. CLASSE ORADORR - herda de Pessoa
+public class Orador : Pessoa
+{
+    public string Equipa { get; set; }
+    public string Posicao { get; set; } // Ex: 1º Orador, 2º Orador
+
+    public Orador(int bi, string nome, int idade, string escola, string equipa, string posicao)
+        : base(bi, nome, idade, escola)
+    {
+        Equipa = equipa;
+        Posicao = posicao;
+
+    }
+    public override void MostrarInfo()
+    {
+       Console.WriteLine($"[ORADOR]: {Nome} - Equipa: {Equipa} ({Posicao}) - {Escola}");
+    }
+}
+
+// 3. CLASSE JUIZ - herda de Pessoa 
+public class Juiz : Pessoa
+{
+    public int AnosExperiencia { get; set; }
+    public string Categoria { get; set; }
+
+    public Juiz(int bi, string nome, int idade, string escola, int anosExperiencia, string categoria)
+        : base(bi, nome, idade, escola)
+    {
+        AnosExperiencia = anosExperiencia;
+        Categoria = categoria;
+    }
+    public override void MostrarInfo()
+    {
+        Console.WriteLine($"[JUIZ] {Nome} - {Categoria} - {AnosExperiencia} anos de experiencia");
+    }
+}
+
+//4. Classe Gestor - Quem organiza as listas
+public class GestorPessoas
+{
+    // As duas listas principais do Membro 1
+    public List<Orador> ListaOradores { get; set; }
+    public List<Juiz> ListaJuizes  { get; set; }
+
+    public GestorPessoas()
+    {
+        ListaOradores = new List<Orador>();
+        ListaJuizes = new List<Juiz>();
+
+        // Carrega os dados iniciais automaticamente 
+        CarregarDadosIniciais();
+    }
+    // 5. Dados INICIAIS - Para o programa já ter informações
+    private void CarregarDadosIniciais()
+    {
+        // ---- ORADORES INICIAIS -----
+        ListaOradores.Add(new Orador(1, "Arya Melo", 17, "Escola do Lobito","Lobos","1º Orador"));
+        ListaOradores.Add(new Orador(2, "Jon Star",23, "Escola do Lobito","Lobos", "2º Orador"));
+        ListaOradores.Add(new Orador(3, "Rayzenberg",18,"Colégio Benguela","Dragões","1º Orador"));
+        ListaOradores.Add(new Orador(4, "Lannister", 17, "Colégio Benguela","Dragões","2º Orador"));
+
+        // --- JUIZES INICIAIS ----
+        ListaJuizes.Add(new Juiz(101,"José Alberto",35,"Escola do Lobito",10,"Principal"));
+        ListaJuizes.Add(new Juiz(102,"Adriana Luiz", 28,"Colégio Benguela", 8,"Principal"));
+        ListaJuizes.Add(new Juiz(103,"Carlos Alberto", 22,"Escola do Lobito", 4,"Auxiliar"));
+
+    }
+    // Métodos para o Membro 1 gerir as Pessoas
+    public void AdicionarOrador(Orador orador)
+    {
+        ListaOradores.Add(orador);
+        Console.WriteLine($"Orador{orador.Nome} adicionado com sucesso! ");
+    }
+    public void MostrarTodosOradores()
+    {
+        Console.WriteLine("\n=== LISTA DE Oradores ===");
+        foreach (var o in ListaOradores)
+        {
+            o.MostrarInfo();
+        }    
+    }
+
+    public void MostrarTodosJuizes()
+    {
+        Console.WriteLine("\n=== LISTA DE JUÍZES ===");
+        foreach (var j in ListaJuizes)
+        {
+            j.MostrarInfo();
+        }    
+    }
+    public Orador? ProcurarOradorPorNome(string nome)
+    {
+        return ListaOradores.FirstOrDefault(o => o.Nome.ToLower().Contains(nome.ToLower()));
+    }
+}
+
+// PROGRAMA PRINCIPAL
+class Program
+{
+    static void Main(string[] args)
+    {
+        // Cria o gestor - ele já vem com os dados iniciais 
+        GestorPessoas gestor = new GestorPessoas();
+
+        Console.WriteLine("BEM-VINDO AO TORNEIO DE DEBATE");
+        Console.WriteLine($"Oradores registados: {gestor.ListaJuizes.Count}");
+        Console.WriteLine($"Juízes registados: {gestor.ListaJuizes.Count}");
+
+        gestor.MostrarTodosOradores();
+        gestor.MostrarTodosJuizes();
+
+        // Exemplo: Adicionar uma nova pessoa
+        Console.WriteLine("\n--- Adicionar novo Orador ---");
+        Orador novo = new Orador(5,"Maria Janja",16,"Escola do Lobito","Lobos","3º Orador");
+        gestor.AdicionarOrador(novo);
+
+
+        gestor.MostrarTodosOradores();
+        Console.ReadLine();
+    }
+}
