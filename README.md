@@ -5,7 +5,7 @@ PROG II · TP01 · ISPLB 2026/2027 · Caso: B
 | Nº | Nome | Turma | Turno | Utilizador GitHub | Módulo |
 |----|------|-------|-------|-------------------|--------|
 | 1 | José Alberto | 2º Ano Informática | Diurno | isaacalberto491-droid | M1 |
-| 2 | Nadja Coelho | 4º Ano Informática | Diurno | nadjacoelho783-beep | M2 |
+| 2 | Nadja Coelho | 2º Ano Informática | Diurno | nadjacoelho783-beep | M2 |
 | 3 | Kelson Ngando | 2º Ano Informática | Diurno | kelson-J | M3 |
 
 ## Como executar
