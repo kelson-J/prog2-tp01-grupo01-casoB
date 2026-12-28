@@ -1,3 +1,5 @@
+//metodo Adicionar membro Orador
+
 public void AdicionarMembro(Orador orador)
     {
         if (_oradores.Count >= 6) throw new EquipaCompletaException(Nome);
