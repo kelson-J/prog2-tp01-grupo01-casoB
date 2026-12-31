@@ -1,8 +1,0 @@
-//metodo Adicionar membro Orador
-
-public void AdicionarMembro(Orador orador)
-    {
-        if (_oradores.Count >= 6) throw new EquipaCompletaException(Nome);
-        if(_oradores.Any(o => o.Numero == orador.Numero)) throw new OradorDuplicadoException(orador.Numero, Nome);
-        _oradores.Add(orador);
-    }
