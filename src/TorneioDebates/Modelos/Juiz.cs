@@ -9,6 +9,6 @@ public class Juiz : Pessoa
         Instituicao= instituicao.Trim();
     }
     public override string Funcao() =>"Juiz";
-    public override string ToString() => $"[Juiz] ({Idade} anos) - Intituicao: {Instituicao}";
+    public override string ToString() => $"[Juiz] ({Idade} anos) - Instituicao: {Instituicao}";
   
 }
