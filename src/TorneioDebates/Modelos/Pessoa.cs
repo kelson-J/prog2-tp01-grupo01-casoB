@@ -13,3 +13,4 @@ public class Pessoa
     }
     public virtual string Funcao() => "Participante";
     public override string ToString() => $"{Funcao()}: {Nome} ({Idade} anos)";
+}
