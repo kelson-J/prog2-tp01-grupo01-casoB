@@ -5,7 +5,7 @@ public class Juiz : Pessoa
 
     public Juiz(string nome, int idade, string instituicao) : base(nome, idade)
     {
-        if(string.IsNullOrWhiteSpace(Instituicao)) throw new CompeticaoException("Instituicao obrigatorio.");
+        if(string.IsNullOrWhiteSpace(Instituicao)) throw new CompeticaoException("Instituicao Obrigatória.");
         Instituicao= instituicao.Trim();
     }
     public override string Funcao() =>"Juiz";
